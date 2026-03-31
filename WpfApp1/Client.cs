@@ -26,18 +26,25 @@ namespace WpfApp1
         public string FirstName { get; set; }
         public string Patronymic { get; set; }
         public string GenderCode { get; set; }
+        public string GenderName 
+        { get
+            {
+                return Gender.Name;
+            }
+        
+        }
+        public int VisitsCount
+        {get
+            {
+                return this.ClientService.Count;
+            }   
+        }
         public string Phone { get; set; }
         public string PhotoPath { get; set; }
         public Nullable<System.DateTime> Birthday { get; set; }
         public string Email { get; set; }
         public System.DateTime RegistrationDate { get; set; }
-        public int VisitsCount
-        {
-            get
-            {
-                return this.ClientService?.Count ?? 0;
-            }
-        } 
+    
         public virtual Gender Gender { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<ClientService> ClientService { get; set; }

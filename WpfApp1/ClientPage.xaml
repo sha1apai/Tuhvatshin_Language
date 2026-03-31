@@ -28,7 +28,7 @@
                 <TextBlock>Мужской</TextBlock>
             </ComboBox>
         </WrapPanel>
-        <ListView Name="ClientListView" Grid.Row="1">
+        <ListView Name="ClientListView" Grid.Row="1" > 
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <Grid>
@@ -50,21 +50,41 @@
                                 </Binding>
                             </Image.Source>
                         </Image>
-                        <TextBlock Grid.Column="1" FontSize="20" HorizontalAlignment="Left" Text="{Binding ID,StringFormat=идентификатор: {0}}"></TextBlock>
+                        <TextBlock  Grid.Column="1" FontSize="20" HorizontalAlignment="Left" Text="{Binding ID,StringFormat=идентификатор: {0}}"></TextBlock>
                         <WrapPanel Grid.Column="1" Grid.Row="1">
                             <TextBlock FontSize="20" HorizontalAlignment="Left" Text="{Binding LastName}"></TextBlock>
-                            <TextBlock FontSize="20" HorizontalAlignment="Left" Text="{Binding FirstName}"></TextBlock>
+                            <TextBlock Margin="5,0,5,0" FontSize="20" HorizontalAlignment="Left" Text="{Binding FirstName}"></TextBlock>
                             <TextBlock Grid.Column="1" Grid.Row="1" FontSize="20" HorizontalAlignment="Left" Text="{Binding Patronymic}"></TextBlock>
                         </WrapPanel>
-                        <TextBlock Grid.Column="1" Grid.Row="2" FontSize="20" HorizontalAlignment="Left" Text="{Binding GenderCode,StringFormat=пол: {0}}"></TextBlock>
+                        <TextBlock Grid.Column="1" Grid.Row="2" FontSize="20" HorizontalAlignment="Left" Text="{Binding GenderName,StringFormat=пол: {0}}"></TextBlock>
                         <TextBlock Grid.Column="1" Grid.Row="3" FontSize="20" HorizontalAlignment="Left" Text="{Binding Birthday,StringFormat=Дата рождения: {0:dd.MM.yyyy}}"></TextBlock>
                         <TextBlock Grid.Column="1" Grid.Row="4" FontSize="20" HorizontalAlignment="Left" Text="{Binding Phone}"></TextBlock>
                         <TextBlock Grid.Column="2" Grid.Row="0" FontSize="20" HorizontalAlignment="Left" Text="{Binding VisitsCount,StringFormat=кол-во визитов:{0}}"></TextBlock>
                         <TextBlock Grid.Column="2" Grid.Row="1" FontSize="20" HorizontalAlignment="Left" Text="{Binding RegistrationDate,StringFormat=Дата регистрации:{0:dd.MM.yyyy}}"></TextBlock>
                         <TextBlock Grid.Column="2" Grid.Row="2" FontSize="20" HorizontalAlignment="Left" Text="{Binding Email}"></TextBlock>
+                        <Button Name="DelBbtn" Click="DelBbtn_Click" FontSize="15" Grid.Column="2" Grid.Row="4" HorizontalAlignment="Right" >Удалить</Button>
                     </Grid>
                 </DataTemplate>
             </ListView.ItemTemplate>
         </ListView>
+        <WrapPanel Grid.Row="2" HorizontalAlignment="Right">
+            <TextBlock Name="TBCount" FontSize="15" Margin="5"></TextBlock>
+            <TextBlock FontSize="15" Margin="5" >Выводить по</TextBlock>
+            <ComboBox Height="25" Width="50" Name="PageCB" SelectionChanged="PageCB_SelectionChanged">
+                <TextBlock>10</TextBlock>
+                <TextBlock>50</TextBlock>
+                <TextBlock>200</TextBlock>
+                <TextBlock>Все</TextBlock>
+            </ComboBox>
+            <Button Name="LeftBtn" Click="LeftBtn_Click" Width="20" Height="25" Content="&lt;" />
+            <ListBox FontSize="20" Name="PageLB" SelectionChanged="PageLB_SelectionChanged">
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel></WrapPanel>
+                    </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+            </ListBox>
+            <Button Name="RightBtn" Click="RightBtn_Click" Width="20" Height="25" Content="&gt;" />
+        </WrapPanel>
     </Grid>
 </Page>

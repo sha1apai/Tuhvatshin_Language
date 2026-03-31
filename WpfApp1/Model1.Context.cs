@@ -13,17 +13,17 @@ namespace WpfApp1
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class Tuhvatshin_KREntities : DbContext
+    public partial class Tuhvatshin_LanguageEntities : DbContext
     {
-        private static Tuhvatshin_KREntities _context;
-        public static Tuhvatshin_KREntities GetContext()
+        private static Tuhvatshin_LanguageEntities _context;
+        public static Tuhvatshin_LanguageEntities GetContext()
         {
             if (_context == null)
-                _context = new Tuhvatshin_KREntities();
+                _context = new Tuhvatshin_LanguageEntities();
             return _context;
         }
-        public Tuhvatshin_KREntities()
-            : base("name=Tuhvatshin_KREntities")
+        public Tuhvatshin_LanguageEntities()
+            : base("name=Tuhvatshin_LanguageEntities")
         {
         }
     
@@ -42,7 +42,6 @@ namespace WpfApp1
         public virtual DbSet<ProductSale> ProductSale { get; set; }
         public virtual DbSet<Service> Service { get; set; }
         public virtual DbSet<ServicePhoto> ServicePhoto { get; set; }
-        public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
         public virtual DbSet<Tag> Tag { get; set; }
     }
 }
