@@ -32,6 +32,12 @@ namespace WpfApp1
             TypeCombo.SelectedIndex = 0;
             SortCombo.SelectedIndex = 0;
             Update();
+            this.Loaded += ClientPage_Loaded;
+        }
+
+        private void ClientPage_Loaded(object sender, RoutedEventArgs e)
+        {
+            Update();
         }
         public void Update()
         {
@@ -46,8 +52,8 @@ namespace WpfApp1
             {
                 if (SortCombo.SelectedIndex == 1)
                     currentClient = currentClient.OrderBy(p => p.LastName).ToList();
-                //if (SortCombo.SelectedIndex == 2)
-                    //currentClient = currentClient.OrderBy;
+                if (SortCombo.SelectedIndex == 2)
+                    currentClient = currentClient.OrderByDescending(p =>p.LastVisit).ToList();
                 if (SortCombo.SelectedIndex == 3)
                     currentClient = currentClient.OrderByDescending(p => p.VisitsCount).ToList();
             }
@@ -82,7 +88,7 @@ namespace WpfApp1
 
             var pagedClients = currentClient.Skip((CurrentPage - 1) * PageSize).Take(PageSize).ToList();
             if(TBCount!=null)
-                TBCount.Text = $"{pagedClients.Count} из {TotalItems}";
+                TBCount.Text = $"{TotalItems} из {Tuhvatshin_LanguageEntities.GetContext().Client.Count()}";
             ClientListView.ItemsSource = pagedClients;
             
         }
@@ -153,6 +159,16 @@ namespace WpfApp1
                         MessageBox.Show(ex.Message.ToString());
                     }
             }
+        }
+
+        private void EditBbtn_Click(object sender, RoutedEventArgs e)
+        {
+            Manager.MainFrame.Navigate(new AddEditPage((sender as Button).DataContext as Client));
+        }
+
+        private void AddBtn_Click(object sender, RoutedEventArgs e)
+        {
+            Manager.MainFrame.Navigate(new AddEditPage(null));
         }
     }
 }

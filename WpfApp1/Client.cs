@@ -11,7 +11,8 @@ namespace WpfApp1
 {
     using System;
     using System.Collections.Generic;
-    
+    using System.Linq;
+
     public partial class Client
     {
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
@@ -38,6 +39,20 @@ namespace WpfApp1
             {
                 return this.ClientService.Count;
             }   
+        }
+        public DateTime? LastVisit
+        { get
+            {
+                var lastService = Tuhvatshin_LanguageEntities.GetContext().ClientService
+                    .Where(cs => cs.ClientID == this.ID)
+                    .OrderByDescending(cs => cs.StartTime)
+                    .FirstOrDefault();
+                if (lastService == null)
+                    return null;
+                else
+                    return lastService.StartTime;
+            }
+
         }
         public string Phone { get; set; }
         public string PhotoPath { get; set; }

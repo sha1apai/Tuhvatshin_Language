@@ -1,0 +1,53 @@
+﻿<Page x:Class="WpfApp1.AddEditPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:WpfApp1"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="AddEditPage" FontFamily="Comic Sans MS" Background="White">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"></ColumnDefinition>
+            <ColumnDefinition Width="*"></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+        <WrapPanel>
+            <StackPanel>
+                <TextBlock Name="IDLabel" Height="30" Margin="5" FontSize="20" Width="150">ID</TextBlock>
+                <TextBlock Height="30" Margin="5" FontSize="20" Width="150">Фамилия</TextBlock>
+                <TextBlock Height="30" Margin="5" FontSize="20" Width="150">Имя</TextBlock>
+                <TextBlock Height="30" Margin="5" FontSize="20" Width="150">Отчество</TextBlock>
+                <TextBlock Height="30" Margin="5" FontSize="20" Width="150">Email</TextBlock>
+                <TextBlock Height="30" Margin="5" FontSize="20" Width="150">Телефон</TextBlock>
+                <TextBlock Height="30" Margin="5" FontSize="20" Width="150">Дата рождения</TextBlock>
+                <TextBlock Height="30" Margin="5" FontSize="20" Width="150">Пол</TextBlock>
+            </StackPanel>
+            <StackPanel Orientation="Vertical">
+                <TextBox Name="IDTextBox" Margin="5" FontSize="20" HorizontalAlignment="Left" Width="200" Text="{Binding ID}" IsReadOnly="True"></TextBox>
+                <TextBox Margin="5" FontSize="20" HorizontalAlignment="Left" Width="200" Text="{Binding LastName}"></TextBox>
+                <TextBox Margin="5" FontSize="20" HorizontalAlignment="Left" Width="200" Text="{Binding FirstName}"></TextBox>
+                <TextBox Margin="5" FontSize="20" HorizontalAlignment="Left" Width="200" Text="{Binding Patronymic}"></TextBox>
+                <TextBox Margin="5" FontSize="20" HorizontalAlignment="Left" Width="200" Text="{Binding Email}"></TextBox>
+                <TextBox Margin="5" FontSize="20" HorizontalAlignment="Left" Width="200" Text="{Binding Phone}"></TextBox>
+                <DatePicker Name="DateBirthday" Margin="5" FontSize="20" HorizontalAlignment="Left" Width="200" SelectedDate="{Binding Birthday}"></DatePicker>
+                <StackPanel Margin="5">
+                    <RadioButton Name="MaleRB" FontSize="20" VerticalContentAlignment="Center" Content="мужской" GroupName="Gender" Tag="м" Checked="RadioButton_Checked"/>
+                    <RadioButton Name="FemaleRB" FontSize="20" VerticalContentAlignment="Center" Content="женский" GroupName="Gender" Tag="ж" Checked="RadioButton_Checked"/>
+                </StackPanel>
+            </StackPanel>
+        </WrapPanel>
+        <StackPanel Grid.Column="1">
+            <TextBlock Margin="5" FontSize="20">Фото</TextBlock>
+            <Image Name="LogoImage" Width="200" Stretch="UniformToFill" HorizontalAlignment="Left">
+                <Image.Source>
+                    <Binding Path="PhotoPath">
+                    </Binding>
+                </Image.Source>
+            </Image>
+            <Button Name="PhotoBtn" Click="PhotoBtn_Click" FontSize="15" HorizontalAlignment="Left">Изменить фото</Button>
+        </StackPanel>
+        <Button Name="SaveBtn" Click="SaveBtn_Click" Margin="5" FontSize="15" Height="25" Grid.ColumnSpan="2" HorizontalAlignment="Center" VerticalAlignment="Bottom">Сохранить</Button>
+    </Grid>
+</Page>

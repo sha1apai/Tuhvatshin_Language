@@ -12,8 +12,9 @@
             <RowDefinition Height="*"></RowDefinition>
             <RowDefinition Height="30"></RowDefinition>
         </Grid.RowDefinitions>
+        <Button Name="BackBtn" Click="BackBtn_Click" FontSize="15" HorizontalAlignment="Right" Margin="5" Visibility="Collapsed">Назад</Button>
         <Image Margin="5" HorizontalAlignment="Left" Source="/res/school_logo.png" />
         <TextBlock FontSize="30" HorizontalAlignment="Center" VerticalAlignment="Center">Список</TextBlock>
-        <Frame Name="MainFrame" Grid.Row="1"></Frame>
+        <Frame Name="MainFrame" ContentRendered="MainFrame_ContentRendered" NavigationUIVisibility="Hidden" Grid.Row="1"></Frame>
     </Grid>
 </Window>

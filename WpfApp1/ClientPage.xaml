@@ -27,6 +27,7 @@
                 <TextBlock>Женский</TextBlock>
                 <TextBlock>Мужской</TextBlock>
             </ComboBox>
+            <Button Margin="10" FontSize="15" Width="120" Name="AddBtn" Click="AddBtn_Click">Добавить</Button>
         </WrapPanel>
         <ListView Name="ClientListView" Grid.Row="1" > 
             <ListView.ItemTemplate>
@@ -61,8 +62,12 @@
                         <TextBlock Grid.Column="1" Grid.Row="4" FontSize="20" HorizontalAlignment="Left" Text="{Binding Phone}"></TextBlock>
                         <TextBlock Grid.Column="2" Grid.Row="0" FontSize="20" HorizontalAlignment="Left" Text="{Binding VisitsCount,StringFormat=кол-во визитов:{0}}"></TextBlock>
                         <TextBlock Grid.Column="2" Grid.Row="1" FontSize="20" HorizontalAlignment="Left" Text="{Binding RegistrationDate,StringFormat=Дата регистрации:{0:dd.MM.yyyy}}"></TextBlock>
-                        <TextBlock Grid.Column="2" Grid.Row="2" FontSize="20" HorizontalAlignment="Left" Text="{Binding Email}"></TextBlock>
-                        <Button Name="DelBbtn" Click="DelBbtn_Click" FontSize="15" Grid.Column="2" Grid.Row="4" HorizontalAlignment="Right" >Удалить</Button>
+                        <TextBlock Grid.Column="2" Grid.Row="2" FontSize="20" HorizontalAlignment="Left" Text="{Binding LastVisit, StringFormat='Последний визит:{0:dd.MM.yyyy}', TargetNullValue='Последний визит: Нет посещений'}"></TextBlock>
+                        <TextBlock Grid.Column="2" Grid.Row="3" FontSize="20" HorizontalAlignment="Left" Text="{Binding Email}"></TextBlock>
+                        <WrapPanel Grid.Column="2" Grid.Row="4" >
+                            <Button Name="DelBbtn" Click="DelBbtn_Click" FontSize="15" Grid.Column="2" Grid.Row="4" HorizontalAlignment="Right" >Удалить</Button>
+                            <Button Name="EditBbtn" Click="EditBbtn_Click" FontSize="15" Grid.Column="2" Grid.Row="4" HorizontalAlignment="Right" >Редактировать</Button>
+                        </WrapPanel>
                     </Grid>
                 </DataTemplate>
             </ListView.ItemTemplate>
